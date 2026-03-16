@@ -1,0 +1,394 @@
+:root {
+  --bg: #f4f7fb;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --border: #dbe3ee;
+  --warning-bg: #fef2f2;
+  --warning-text: #b91c1c;
+  --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.hero {
+  position: relative;
+  min-height: 360px;
+  background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 20px;
+  overflow: hidden;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top right, rgba(255,255,255,0.18), transparent 30%),
+              radial-gradient(circle at bottom left, rgba(255,255,255,0.12), transparent 35%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 880px;
+  text-align: center;
+  color: white;
+}
+
+.badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.18);
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  margin: 0 0 14px;
+  font-size: 42px;
+  line-height: 1.15;
+}
+
+.hero p {
+  margin: 0 auto 22px;
+  max-width: 760px;
+  font-size: 18px;
+  line-height: 1.7;
+  opacity: 0.96;
+}
+
+.hero-btn {
+  display: inline-block;
+  text-decoration: none;
+  background: white;
+  color: var(--primary);
+  font-weight: 700;
+  padding: 13px 22px;
+  border-radius: 12px;
+}
+
+.container {
+  max-width: 1100px;
+  margin: -38px auto 40px;
+  padding: 0 18px;
+  position: relative;
+  z-index: 2;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+}
+
+.section-header h2 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+.section-header p {
+  margin: 0 0 18px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.intro-item {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  background: #fbfdff;
+}
+
+.intro-icon {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.intro-item h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.intro-item p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.input-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+textarea {
+  width: 100%;
+  min-height: 150px;
+  resize: vertical;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  font-size: 16px;
+  outline: none;
+  transition: 0.2s;
+}
+
+textarea:focus,
+input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.08);
+}
+
+.action-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.primary-btn,
+.secondary-btn,
+.doctor-card button,
+.slot-card button {
+  border: none;
+  cursor: pointer;
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-size: 15px;
+  font-weight: 700;
+  transition: 0.2s;
+}
+
+.primary-btn,
+.doctor-card button,
+.slot-card button {
+  background: var(--primary);
+  color: white;
+}
+
+.primary-btn:hover,
+.doctor-card button:hover,
+.slot-card button:hover {
+  background: var(--primary-dark);
+}
+
+.secondary-btn {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.secondary-btn:hover {
+  background: #cbd5e1;
+}
+
+.hidden {
+  display: none;
+}
+
+.loading-box {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid #dbeafe;
+  border-top: 3px solid var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 18px;
+}
+
+.result-card {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  background: #fbfdff;
+}
+
+.highlight-card {
+  background: linear-gradient(135deg, #eff6ff, #f8fbff);
+}
+
+.result-label {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+#specialtyText {
+  margin: 0;
+  font-size: 30px;
+  color: var(--primary);
+}
+
+#symptomPreview {
+  margin: 0;
+  line-height: 1.7;
+}
+
+.warning-box {
+  margin-top: 16px;
+  border: 1px solid #fecaca;
+  background: var(--warning-bg);
+  color: var(--warning-text);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.warning-box h4 {
+  margin: 0 0 8px;
+}
+
+.warning-box p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.doctor-grid,
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.doctor-card,
+.slot-card {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  background: #fbfdff;
+}
+
+.doctor-card h3,
+.slot-card h3 {
+  margin: 0 0 10px;
+}
+
+.doctor-card p,
+.slot-card p {
+  margin: 6px 0;
+  color: #334155;
+  line-height: 1.5;
+}
+
+.doctor-card button,
+.slot-card button {
+  margin-top: 12px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+input {
+  width: 100%;
+  padding: 13px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  font-size: 15px;
+  outline: none;
+}
+
+.booking-summary {
+  margin-top: 18px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 14px;
+  padding: 14px;
+  background: #f8fafc;
+}
+
+.booking-summary p {
+  margin: 6px 0;
+}
+
+.booking-result {
+  margin-top: 16px;
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+@media (max-width: 900px) {
+  .intro-grid,
+  .doctor-grid,
+  .slot-grid,
+  .form-grid,
+  .result-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero {
+    min-height: 320px;
+    padding: 42px 16px;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+}

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Medical Appointment</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="badge">AI Medical Appointment + System Checker</span>
+      <h1>Đặt lịch khám bệnh thông minh với AI</h1>
+      <p>
+        Nhập triệu chứng bằng tiếng Việt, hệ thống sẽ phân tích và gợi ý
+        chuyên khoa phù hợp, đồng thời hỗ trợ đặt lịch khám nhanh chóng.
+      </p>
+      <a href="#checker" class="hero-btn">Bắt đầu kiểm tra triệu chứng</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card intro-card">
+      <div class="intro-grid">
+        <div class="intro-item">
+          <div class="intro-icon">🧠</div>
+          <h3>AI Symptom Checker</h3>
+          <p>Phân tích mô tả triệu chứng bằng NLP và mô hình phân loại.</p>
+        </div>
+        <div class="intro-item">
+          <div class="intro-icon">⚠️</div>
+          <h3>System Checker</h3>
+          <p>Phát hiện các dấu hiệu nguy hiểm để cảnh báo người dùng.</p>
+        </div>
+        <div class="intro-item">
+          <div class="intro-icon">👨‍⚕️</div>
+          <h3>Doctor Recommendation</h3>
+          <p>Gợi ý bác sĩ theo đúng chuyên khoa đã được AI dự đoán.</p>
+        </div>
+        <div class="intro-item">
+          <div class="intro-icon">📅</div>
+          <h3>Appointment Booking</h3>
+          <p>Cho phép chọn khung giờ và đặt lịch khám trực tuyến.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="checker" class="card">
+      <div class="section-header">
+        <h2>AI Symptom Checker</h2>
+        <p>Hãy mô tả triệu chứng của bạn càng rõ càng tốt.</p>
+      </div>
+
+      <label for="symptomInput" class="input-label">Mô tả triệu chứng</label>
+      <textarea
+        id="symptomInput"
+        placeholder="Ví dụ: đau họng, nuốt đau, sốt nhẹ, ho khan..."
+      ></textarea>
+
+      <div class="action-row">
+        <button id="analyzeBtn" class="primary-btn">Phân tích triệu chứng</button>
+        <button id="resetBtn" class="secondary-btn" type="button">Làm mới</button>
+      </div>
+
+      <div id="loadingBox" class="loading-box hidden">
+        <div class="spinner"></div>
+        <span>AI đang phân tích triệu chứng...</span>
+      </div>
+    </section>
+
+    <section id="resultSection" class="card hidden">
+      <div class="section-header">
+        <h2>Kết quả phân tích</h2>
+        <p>Hệ thống đưa ra chuyên khoa phù hợp dựa trên mô tả triệu chứng.</p>
+      </div>
+
+      <div class="result-grid">
+        <div class="result-main">
+          <div class="result-card highlight-card">
+            <p class="result-label">Chuyên khoa đề xuất</p>
+            <h3 id="specialtyText">-</h3>
+          </div>
+
+          <div id="warningBox" class="warning-box hidden">
+            <h4>⚠ Cảnh báo</h4>
+            <p id="warningText"></p>
+          </div>
+        </div>
+
+        <div class="result-side">
+          <div class="result-card">
+            <p class="result-label">Triệu chứng đã nhập</p>
+            <p id="symptomPreview">-</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="doctorSection" class="card hidden">
+      <div class="section-header">
+        <h2>Danh sách bác sĩ phù hợp</h2>
+        <p>Chọn bác sĩ để xem các khung giờ còn trống.</p>
+      </div>
+      <div id="doctorList" class="doctor-grid"></div>
+    </section>
+
+    <section id="slotSection" class="card hidden">
+      <div class="section-header">
+        <h2>Lịch khám còn trống</h2>
+        <p>Chọn một khung giờ phù hợp để đặt lịch.</p>
+      </div>
+      <div id="slotList" class="slot-grid"></div>
+    </section>
+
+    <section id="bookingSection" class="card hidden">
+      <div class="section-header">
+        <h2>Thông tin đặt lịch</h2>
+        <p>Vui lòng nhập thông tin bệnh nhân để xác nhận lịch hẹn.</p>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="patientName">Họ và tên</label>
+          <input type="text" id="patientName" placeholder="Nguyễn Văn A" />
+        </div>
+
+        <div class="form-group">
+          <label for="patientPhone">Số điện thoại</label>
+          <input type="text" id="patientPhone" placeholder="09xxxxxxxx" />
+        </div>
+      </div>
+
+      <div class="booking-summary">
+        <p><strong>Bác sĩ đã chọn:</strong> <span id="selectedDoctorText">-</span></p>
+        <p><strong>Khung giờ đã chọn:</strong> <span id="selectedSlotText">-</span></p>
+      </div>
+
+      <div class="action-row">
+        <button id="bookBtn" class="primary-btn">Xác nhận đặt lịch</button>
+      </div>
+
+      <div id="bookingResult" class="booking-result"></div>
+    </section>
+  </main>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
